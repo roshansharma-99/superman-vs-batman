@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Choose Your Fighter</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="game2.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body class="dark-theme">
+  <div id="fireball-container" class="bg-scene" aria-hidden="true"></div>
+
+  <section id="selectionScreen" class="start-screen selection-layout">
+    <div class="start-card wide-card">
+      <h1>Ultimate Showdown</h1>
+      <p>Select one fighter from each side to begin the battle</p>
+      
+      <div class="fighters-split">
+        <!-- Side 1 -->
+        <div class="side-panel side-one">
+          <h2>Cosmic Side</h2>
+          <div class="character-options">
+            <button class="fighter-btn" data-player="1" data-id="superbat">
+               <div class="icon-wrapper">
+                 <span class="mini-character superbat standalone">
+                   <span class="cape superbat-cape"></span><span class="head"></span><span class="ear ear-left"></span><span class="ear ear-right"></span><span class="body superbat-body"></span><span class="arm superbat-arm"></span><span class="leg superbat-leg"></span>
+                 </span>
+               </div>
+               Superbat
+            </button>
+            <button class="fighter-btn" data-player="1" data-id="thanos">
+               <div class="icon-wrapper">
+                 <span class="mini-character thanos standalone">
+                   <span class="head"></span><span class="body"></span><span class="arm gauntlet"></span><span class="leg"></span>
+                 </span>
+               </div>
+               Thanos
+            </button>
+          </div>
+        </div>
+        
+        <div class="vs-divider">VS</div>
+
+        <!-- Side 2 -->
+        <div class="side-panel side-two">
+          <h2>Hero Side</h2>
+          <div class="character-options">
+            <button class="fighter-btn" data-player="2" data-id="ironman">
+               <div class="icon-wrapper">
+                 <span class="mini-character ironman standalone">
+                   <span class="head"></span><span class="body"><span class="arc-reactor"></span></span><span class="arm"></span><span class="leg"></span>
+                 </span>
+               </div>
+               Iron Man
+            </button>
+            <button class="fighter-btn" data-player="2" data-id="hulk">
+               <div class="icon-wrapper">
+                 <span class="mini-character hulk standalone">
+                   <span class="head"></span><span class="body"></span><span class="arm"></span><span class="leg"></span>
+                 </span>
+               </div>
+               Hulk
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="powerDescription" class="power-desc-box hidden">
+        <h3 style="color:#fbbf24; margin-bottom:5px;">Character Power</h3>
+        <p id="powerText"></p>
+      </div>
+
+      <button id="startFightBtn" class="reset-btn fight-btn hidden">BEGIN MATCH</button>
+    </div>
+  </section>
+
+  <!-- Transition Cinematic -->
+  <div id="vsTransition" class="hero-transition hidden" aria-hidden="true">
+    <div class="transition-symbol symbol-p1" id="symbolP1"></div>
+    <div class="transition-vs">VS</div>
+    <div class="transition-symbol symbol-p2" id="symbolP2"></div>
+  </div>
+
+  <script src="newPage.js"></script>
+</body>
+</html>

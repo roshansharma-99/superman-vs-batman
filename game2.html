@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ultimate Tic Tac Toe</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="game2.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body class="in-game dark-theme">
+  <!-- Fireball Background -->
+  <div id="fireball-container" class="bg-scene" aria-hidden="true"></div>
+
+  <div class="game-shell" id="gameShell">
+    <aside class="scoreboard">
+      <!-- Player 1 -->
+      <div class="score-card p1-card" id="p1Card">
+        <div class="duel-avatar" id="p1AvatarDisplay">
+          <!-- Dynamically inserted -->
+        </div>
+        <h3 id="p1NameDisplay">Player 1</h3>
+        <p>Score: <span id="scoreP1">0</span></p>
+      </div>
+
+      <!-- Player 2 -->
+      <div class="score-card p2-card" id="p2Card">
+        <div class="duel-avatar" id="p2AvatarDisplay">
+          <!-- Dynamically inserted -->
+        </div>
+        <h3 id="p2NameDisplay">Player 2</h3>
+        <p>Score: <span id="scoreP2">0</span></p>
+      </div>
+    </aside>
+
+    <main class="container">
+      <h2>Battle Arena</h2>
+      <p id="status" style="color:#ef4444;">Player 1 Turn</p>
+
+      <div class="board" id="board">
+        <button class="cell" data-index="0"></button>
+        <button class="cell" data-index="1"></button>
+        <button class="cell" data-index="2"></button>
+        <button class="cell" data-index="3"></button>
+        <button class="cell" data-index="4"></button>
+        <button class="cell" data-index="5"></button>
+        <button class="cell" data-index="6"></button>
+        <button class="cell" data-index="7"></button>
+        <button class="cell" data-index="8"></button>
+      </div>
+
+      <button id="resetBtn" class="reset-btn fight-btn" style="font-size:16px; padding:10px 20px;">Restart Round</button>
+    </main>
+  </div>
+
+  <script src="game2.js"></script>
+</body>
+</html>

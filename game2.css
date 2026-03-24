@@ -1,0 +1,227 @@
+/* Layout for Character Selection */
+.selection-layout .wide-card {
+  width: min(850px, 94vw);
+  background: rgba(15, 10, 20, 0.85); /* Dark read/purple undertone */
+  border: 1px solid rgba(255, 60, 60, 0.2);
+}
+
+.fighters-split {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  margin: 30px 0;
+  gap: 20px;
+}
+
+@media (max-width: 680px) {
+  .fighters-split { flex-direction: column; }
+}
+
+.side-panel {
+  flex: 1;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+.side-panel h2 {
+  font-size: 18px;
+  color: #fbbf24;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.vs-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  font-weight: 900;
+  font-style: italic;
+  color: #ef4444;
+  text-shadow: 0 0 10px rgba(239, 68, 68, 0.8);
+}
+
+.character-options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fighter-btn {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: linear-gradient(135deg, rgba(30,41,59,0.9), rgba(15,23,42,0.9));
+  border: 2px solid transparent;
+  padding: 12px;
+  border-radius: 12px;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.fighter-btn:hover {
+  transform: scale(1.02);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.fighter-btn.selected {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.8), rgba(220, 38, 38, 0.9));
+  border-color: #fca5a5;
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.6);
+}
+
+.fight-btn {
+  background: linear-gradient(135deg, #ef4444, #b91c1c);
+  font-size: 24px;
+  padding: 15px 40px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  box-shadow: 0 0 30px rgba(239, 68, 68, 0.5);
+  animation: pulse-fight 1.5s infinite;
+}
+
+@keyframes pulse-fight {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.icon-wrapper {
+  position: relative;
+  width: 50px;
+  height: 60px;
+}
+
+/* Base structural additions for standalone characters in cards */
+.standalone {
+  transform: scale(0.9);
+  left: 4px;
+  top: 4px;
+}
+
+/* THANOS STYLE */
+.thanos .head { background: #8b5cf6; } /* Purple head */
+.thanos .body { background: #1e3a8a; border: 2px solid #fbbf24; } /* Blue/gold armor */
+.thanos .arm { background: #1e3a8a; } 
+.thanos .leg { background: #fbbf24; } 
+.thanos .gauntlet { background: #fbbf24; box-shadow: 0 0 10px #f59e0b; } /* Infinity Gauntlet */
+
+/* IRON MAN STYLE */
+.ironman .head { background: #dc2626; border-bottom: 3px solid #facc15; border-radius: 4px; } /* Red/Gold helmet */
+.ironman .body { background: #dc2626; border: 1px solid #7f1d1d; } 
+.ironman .arm { background: #dc2626; } 
+.ironman .leg { background: #facc15; } 
+.ironman .arc-reactor { position: absolute; width: 8px; height: 8px; background: #60a5fa; border-radius: 50%; left: 50%; top: 30%; transform: translateX(-50%); box-shadow: 0 0 10px #bfdbfe; }
+
+/* HULK STYLE */
+.hulk { transform-origin: center; transform: scale(1.1); } /* Huge */
+.hulk .head { background: #22c55e; border-top: 2px solid #064e3b; } /* Green head, black hair */
+.hulk .body { background: #16a34a; width: 22px; left: 10px; } /* Wider body */
+.hulk .arm { background: #16a34a; width: 16px; height: 10px; top: 18px; } /* Big arms */
+.hulk .leg { background: #7c3aed; width: 18px; left: 12px; } /* Purple pants */
+
+/* Character Actions/Effects */
+@keyframes ironman-enter { 0% { opacity: 0; transform: translateY(-40px) scale(0.5); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes thanos-enter { 0% { opacity: 0; transform: scale(1.5); filter: brightness(2); } 100% { opacity: 1; transform: scale(1); filter: brightness(1); } }
+@keyframes hulk-enter { 0% { opacity: 0; transform: translateY(-80px) scale(1.5); } 100% { opacity: 1; transform: translateY(0) scale(1.1); } }
+@keyframes superbat-enter { 0% { opacity: 0; transform: scale(0) rotate(360deg); } 100% { opacity: 1; transform: scale(1) rotate(0); } }
+
+.cell.mark-ironman .mini-character { animation: ironman-enter 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.cell.mark-thanos .mini-character { animation: thanos-enter 0.5s ease-out forwards; }
+.cell.mark-hulk .mini-character { animation: hulk-enter 0.4s cubic-bezier(0.1, 0.9, 0.2, 1.2) forwards; }
+.cell.mark-superbat .mini-character { animation: superbat-enter 0.6s ease-out forwards; }
+
+.symbol-p1, .symbol-p2 {
+  font-size: 60px;
+  font-weight: 900;
+  color: white;
+  opacity: 0;
+  display: inline-block;
+}
+
+.transition-vs {
+  font-size: 80px;
+  font-weight: 900;
+  color: #ef4444;
+  font-style: italic;
+  margin: 0 20px;
+  text-shadow: 0 0 20px rgba(239, 68, 68, 0.8);
+  opacity: 0;
+  display: inline-block;
+}
+
+@keyframes vs-slide-left {
+  0% { transform: translateX(-200px) scale(0.5); opacity: 0; }
+  20% { transform: translateX(-40px) scale(1.2); opacity: 1; filter: drop-shadow(0 0 20px #fbbf24); }
+  80% { transform: translateX(-40px) scale(1.2); opacity: 1; }
+  100% { transform: translateX(-300px) scale(1); opacity: 0; }
+}
+@keyframes vs-slide-right {
+  0% { transform: translateX(200px) scale(0.5); opacity: 0; }
+  20% { transform: translateX(40px) scale(1.2); opacity: 1; filter: drop-shadow(0 0 20px #ef4444); }
+  80% { transform: translateX(40px) scale(1.2); opacity: 1; }
+  100% { transform: translateX(300px) scale(1); opacity: 0; }
+}
+@keyframes vs-pop {
+  0% { transform: scale(0); opacity: 0; }
+  20% { transform: scale(1.2); opacity: 1; }
+  80% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(0); opacity: 0; }
+}
+.vs-slide-left { animation: vs-slide-left 3.5s ease-in-out forwards; }
+.vs-slide-right { animation: vs-slide-right 3.5s ease-in-out forwards; }
+.vs-pop { animation: vs-pop 3.5s ease-in-out forwards; }
+
+.dark-theme .board {
+  border: 4px solid #b91c1c;
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.4);
+}
+
+.dark-theme .cell {
+  background: rgba(15, 23, 42, 0.8);
+  border-color: #475569;
+}
+
+/* Powers visual feedback */
+.board.shake-board {
+  animation: hulk-smash-board 0.6s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes hulk-smash-board {
+  10%, 90% { transform: translate3d(-4px, 0, 0); }
+  20%, 80% { transform: translate3d(6px, 0, 0); }
+  30%, 50%, 70% { transform: translate3d(-20px, 10px, 0); }
+  40%, 60% { transform: translate3d(20px, -10px, 0); }
+}
+
+/* Overriding scoreboard avatar for dynamic game2 */
+.p1-card { border: 2px solid rgba(139, 92, 246, 0.4); }
+.p2-card { border: 2px solid rgba(239, 68, 68, 0.4); }
+
+/* Power Desc Box */
+.power-desc-box { background: rgba(0,0,0,0.6); border: 1px solid #fbbf24; border-radius: 8px; padding: 15px; margin: 15px auto; max-width: 400px; color: #fff; text-transform: uppercase; letter-spacing: 1px; }
+
+/* Win Animations */
+.winner-big { cursor: default; animation: popWinner 1s ease forwards; z-index: 50; position: relative; }
+@keyframes popWinner { 100% { transform: scale(1.8) translateY(10px); } }
+.win-crown { position: absolute; top: -35px; left: 50%; transform: translateX(-50%); font-size: 35px; animation: dropCrown 0.6s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards; opacity: 0; }
+@keyframes dropCrown { 0% { transform: translate(-50%, -60px); opacity: 0; } 100% { transform: translate(-50%, 0); opacity: 1; } }
+
+/* Game 2 Mobile Optimization */
+@media (max-width: 600px) {
+  .symbol-p1, .symbol-p2 { font-size: 40px; }
+  .transition-vs { font-size: 50px; margin: 0 10px; }
+  .fight-btn { padding: 10px 20px; font-size: 16px; }
+  .side-panel { padding: 8px; }
+  .character-options { gap: 6px; }
+  .fighter-btn { font-size: 12px; padding: 6px; gap: 8px; }
+  .icon-wrapper { width: 35px; height: 45px; }
+  .standalone { transform: scale(0.6); left: -4px; top: -6px; }
+  .power-desc-box { max-width: 90%; font-size: 12px; padding: 10px; margin: 10px auto; }
+  .vs-divider { font-size: 24px; margin: 5px 0; }
+}

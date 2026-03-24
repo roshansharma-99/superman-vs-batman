@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tic Tac Toe</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+  <div id="splashScreen" class="splash-screen">
+    <div class="bunny-logo">
+      <div class="logo-crown">👑</div>
+      <div class="logo-text">Bunny <span class="emoji">🐰</span></div>
+    </div>
+  </div>
+
+  <div id="canvas-container" class="bg-scene" aria-hidden="true"></div>
+
+  <section id="startScreen" class="start-screen">
+    <div class="start-card">
+      <h1>Hero Tic Tac Toe</h1>
+      <p>Choose your hero to start first</p>
+      <div class="choice-row">
+        <button class="choice-btn superman-btn" data-start="X">Start as Superman</button>
+        <button class="choice-btn batman-btn" data-start="O">Start as Batman</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="heroTransition" class="hero-transition hidden" aria-hidden="true">
+    <div class="transition-symbol batman-symbol">
+      <span class="bat-icon">🦇</span>
+    </div>
+    <div class="transition-symbol superman-symbol">
+      <span class="diamond-shape"><span class="s-glyph">S</span></span>
+    </div>
+  </div>
+
+  <div class="game-shell hidden" id="gameShell">
+    <aside class="scoreboard">
+      <div class="score-card superman-card" id="supermanCard">
+        <div class="duel-avatar">
+          <span class="mini-character superman">
+            <span class="cape"></span><span class="head"></span><span class="body"></span><span class="arm"></span><span class="leg"></span>
+          </span>
+        </div>
+        <h3>Superman</h3>
+        <p>Score: <span id="scoreSuperman">0</span></p>
+        <p class="chance">Win chance: <span id="chanceSuperman">50%</span></p>
+      </div>
+
+      <div class="score-card batman-card" id="batmanCard">
+        <div class="duel-avatar">
+          <span class="mini-character batman">
+            <span class="cape"></span><span class="head"></span><span class="ear ear-left"></span><span class="ear ear-right"></span><span class="body"></span><span class="arm"></span><span class="leg"></span>
+          </span>
+        </div>
+        <h3>Batman</h3>
+        <p>Score: <span id="scoreBatman">0</span></p>
+        <p class="chance">Win chance: <span id="chanceBatman">50%</span></p>
+      </div>
+    </aside>
+
+    <main class="container">
+      <h2>Tic Tac Toe Arena</h2>
+      <p id="status">Superman's turn</p>
+
+      <div class="board" id="board">
+        <button class="cell" data-index="0"></button>
+        <button class="cell" data-index="1"></button>
+        <button class="cell" data-index="2"></button>
+        <button class="cell" data-index="3"></button>
+        <button class="cell" data-index="4"></button>
+        <button class="cell" data-index="5"></button>
+        <button class="cell" data-index="6"></button>
+        <button class="cell" data-index="7"></button>
+        <button class="cell" data-index="8"></button>
+      </div>
+
+      <button id="resetBtn" class="reset-btn">Restart Round</button>
+    </main>
+  </div>
+
+  <div id="drawCinematic" class="draw-cinematic hidden" aria-hidden="true">
+    <div class="draw-actor draw-superman" id="drawSuperman">
+      <span class="mini-character superman">
+        <span class="cape"></span><span class="head"></span><span class="body"></span><span class="arm"></span><span class="leg"></span>
+      </span>
+    </div>
+    <div class="draw-actor draw-batman" id="drawBatman">
+      <span class="mini-character batman">
+        <span class="cape"></span><span class="head"></span><span class="ear ear-left"></span><span class="ear ear-right"></span><span class="body"></span><span class="arm"></span><span class="leg"></span>
+      </span>
+    </div>
+    <div class="draw-actor draw-superbat hidden" id="drawSuperbat">
+      <span class="mini-character superbat">
+        <span class="cape superbat-cape"></span><span class="head"></span><span class="ear ear-left"></span><span class="ear ear-right"></span><span class="body superbat-body"></span><span class="arm superbat-arm"></span><span class="leg superbat-leg"></span>
+      </span>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
